@@ -3,6 +3,9 @@
 # tracks: newest first. Updated daily by .github/workflows/song-of-the-day.yml
 playlist: "718EeYFBKGNj4EDXUTGYoQ"
 tracks:
+  - id: "5d4njBTnGHcaSvjDnicA3N"
+    title: "Are You In The Room"
+    artist: "CLUB INDGO, Sança, Ill Addicts"
   - id: "1VQ1Xehsr1GYk1cxd5olji"
     title: "K-VAMP"
     artist: "Villager"
@@ -15,6 +18,3 @@ tracks:
   - id: "53VS3tjssARzYcVoyG5vXE"
     title: "All That We Perceive"
     artist: "Thievery Corporation"
-  - id: "6Ln925OSRltryDENN5hjQK"
-    title: "CHROMA 008 TANGZ"
-    artist: "BICEP, ELIZA"
