@@ -1,7 +1,7 @@
 
 // Category tabs
 .categories {
-  border: 1px solid #697565;
+  border: 1px solid #FFFFFF;
   border-radius: 6px;
   padding: 12px 20px;
   display: block;
@@ -11,7 +11,7 @@
 }
   
 .category-link {
-  color: #697565;
+  color: #FFFFFF;
   text-decoration: none;
   margin: 0 8px;
   font-size: 0.9rem;
@@ -19,7 +19,7 @@
 }
   
 .category-link:hover {
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 .post-summary {
@@ -36,10 +36,10 @@
   display: block;
   margin-bottom: 10px;
   padding: 5px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #FFFFFF;
   transition: color 0.2s ease;
 }
 
 .post-item:hover {
-  color: #ECDFCC
+  color: #FFFFFF
 }

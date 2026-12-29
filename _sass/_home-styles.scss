@@ -8,8 +8,8 @@
 html, body {
   height: 100%;
   font-family: "Courier", monospace;
-  color: #ECDFCC;
-  background-color: #1E201E;
+  color: #FFFFFF;
+  background-color: #000000;
   font-size: 16px;
 }
 
@@ -28,14 +28,14 @@ html, body {
 .home-avatar {
   width: 80px;
   height: 80px;
-  background-color: #ECDFCC;
+  background-color: #FFFFFF;
   margin: 0 auto 30px auto;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: #1E201E;
+  color: #000000;
   font-weight: bold;
 }
 
@@ -44,13 +44,13 @@ html, body {
   font-size: 2.5rem;
   font-weight: 300;
   margin-bottom: 15px;
-  color: #ECDFCC;
+  color: #FFFFFF;
   letter-spacing: 1px;
 }
 
 .home-tagline {
   font-size: 1rem;
-  color: #697565;
+  color: #FFFFFF;
   margin-bottom: 40px;
   font-weight: 300;
 }
@@ -62,7 +62,7 @@ html, body {
 .home-nav-item {
   display: block;
   padding: 8px 0;
-  color: #ECDFCC;
+  color: #FFFFFF;
   text-decoration: none;
   font-size: 1rem;
   transition: color 0.2s ease;
@@ -70,7 +70,7 @@ html, body {
 }
 
 .home-nav-item:hover {
-  color: #697565;
+  color: #FFFFFF;
 }
 
 .home-nav-item::before {
@@ -89,14 +89,14 @@ html, body {
 
 /* Social Links */
 .home-social {
-  // border: 1px solid #697565;
+  // border: 1px solid #FFFFFF;
   // border-radius: 6px;
   padding: 12px 20px;
   display: flex;
 }
 
 .home-social-link {
-  color: #697565;
+  color: #FFFFFF;
   text-decoration: none;
   margin: 0 15px;
   font-size: 0.9rem;
@@ -104,7 +104,7 @@ html, body {
 }
 
 .home-social-link:hover {
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 .home-content {
@@ -114,7 +114,7 @@ html, body {
 }
 
 .home-content h2 {
-  color: #ECDFCC;
+  color: #FFFFFF;
   font-size: 1.5rem;
   margin-bottom: 15px;
   font-weight: 400;
@@ -126,12 +126,12 @@ html, body {
 }
 
 .home-content a {
-  color: #697565;
+  color: #FFFFFF;
   text-decoration: underline;
 }
 
 .home-content a:hover {
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 /* Responsive adjustments */
@@ -148,102 +148,5 @@ html, body {
     width: 60px;
     height: 60px;
     font-size: 20px;
-  }
-}
-/* Song of the day player (desktop only) */
-.sotd {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 240px;
-  padding: 10px 12px;
-  border: 1px solid #3C3D37;
-  border-radius: 8px;
-  background-color: #1E201E;
-  font-size: 0.75rem;
-  text-align: left;
-  z-index: 10;
-}
-
-.sotd[hidden] {
-  display: none;
-}
-
-.sotd-track {
-  display: block;
-  margin-bottom: 8px;
-  color: #697565;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.2s ease;
-}
-
-.sotd-track:hover {
-  color: #ECDFCC;
-  text-decoration: underline;
-}
-
-.sotd-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sotd-btn {
-  display: flex;
-  padding: 2px;
-  border: none;
-  background: none;
-  color: #697565;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.sotd-btn:hover {
-  color: #ECDFCC;
-}
-
-.sotd-icon-pause,
-.sotd.is-playing .sotd-icon-play {
-  display: none;
-}
-
-.sotd.is-playing .sotd-icon-pause {
-  display: block;
-}
-
-.sotd-seek {
-  flex: 1;
-  min-width: 0;
-  height: 4px;
-  accent-color: #ECDFCC;
-  cursor: pointer;
-}
-
-.sotd-time {
-  min-width: 3ch;
-  color: #697565;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Spotify's iframe must exist for audio to play. It has to stay inside the
-   viewport (Chrome throttles off-screen cross-origin frames), so it's
-   invisible and click-through instead of moved off-screen */
-.sotd-embed {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  width: 300px;
-  height: 80px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .sotd {
-    display: none;
   }
 }

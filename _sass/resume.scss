@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 15px;
   padding: 20px 0;
-  background-color: #1E201E;
+  background-color: #000000;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -12,9 +12,9 @@
   
 .resume-btn {
   padding: 10px 20px;
-  border: 1px solid #697565;
+  border: 1px solid #FFFFFF;
   background-color: transparent;
-  color: #ECDFCC;
+  color: #FFFFFF;
   text-decoration: none;
   font-family: "Courier", monospace;
   font-size: 14px;
@@ -27,14 +27,14 @@
 }
 
 .resume-btn:hover {
-  background-color: #697565;
-  color: #1E201E;
+  background-color: #FFFFFF;
+  color: #000000;
 }
 
 .resume-btn.active {
-  background-color: #ECDFCC;
-  color: #1E201E;
-  border-color: #ECDFCC;
+  background-color: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
 }
 
 /* PDF Embedding Styles */
@@ -57,17 +57,17 @@
 .pdf-fallback {
   text-align: center;
   padding: 40px 20px;
-  color: #697565;
+  color: #FFFFFF;
   font-family: "Courier", monospace;
 }
 
 .pdf-fallback a {
-  color: #ECDFCC;
+  color: #FFFFFF;
   text-decoration: underline;
 }
 
 .pdf-fallback a:hover {
-  color: #697565;
+  color: #FFFFFF;
 }
 
 /* Loading state */
@@ -76,7 +76,7 @@
   align-items: center;
   justify-content: center;
   height: calc(100vh - 80px);
-  color: #697565;
+  color: #FFFFFF;
   font-family: "Courier", monospace;
 }
 

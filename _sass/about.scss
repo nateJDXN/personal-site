@@ -4,7 +4,7 @@
     margin: 0 auto;
     padding: 40px 20px;
     font-family: "Courier", monospace;
-    color: #ECDFCC;
+    color: #FFFFFF;
   }
   
 /* Two Column Section */
@@ -30,19 +30,19 @@
   border-radius: 8px;
   object-fit: cover;
   margin-bottom: 20px;
-  border: 2px solid #697565;
+  border: 2px solid #FFFFFF;
 }
 
 .about-name {
   font-size: 1.8rem;
   font-weight: 400;
   margin-bottom: 8px;
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 .about-title {
   font-size: 1rem;
-  color: #697565;
+  color: #FFFFFF;
   font-weight: 300;
 }
 
@@ -54,7 +54,7 @@
 .about-description {
   font-size: 1rem;
   line-height: 1.7;
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 .about-description p {
@@ -70,17 +70,17 @@
 }
 
 .about-list-section {
-  // background-color: rgba(105, 117, 101, 0.1);
+  // background-color: #FFFFFF;
   padding: 30px;
   border-radius: 5px;
-  border: 1px solid #697565;
+  border: 1px solid #FFFFFF;
 }
 
 .about-list-title {
   font-size: 1.3rem;
   font-weight: 400;
   margin-bottom: 20px;
-  color: #ECDFCC;
+  color: #FFFFFF;
   text-align: center;
 }
 
@@ -92,8 +92,8 @@
 
 .about-list li {
   padding: 8px 0;
-  border-bottom: 1px solid rgba(105, 117, 101, 0.2);
-  color: #697565;
+  border-bottom: 1px solid #FFFFFF;
+  color: #FFFFFF;
   position: relative;
   padding-left: 20px;
 }
@@ -106,17 +106,17 @@
   content: "▸";
   position: absolute;
   left: 0;
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 .about-list li:hover { 
-  color: #ECDFCC;
+  color: #FFFFFF;
   transition: color 0.2s ease;
 }
 
 /* Social Links */
 .about-social {
-  // border: 1px solid #697565;
+  // border: 1px solid #FFFFFF;
   // border-radius: 6px;
   padding: 12px 20px;
   display: flex;
@@ -127,7 +127,7 @@
 }
   
 .about-social-link {
-  color: #697565;
+  color: #FFFFFF;
   text-decoration: none;
   margin: 0 15px;
   font-size: 0.9rem;
@@ -135,7 +135,7 @@
 }
   
 .about-social-link:hover {
-  color: #ECDFCC;
+  color: #FFFFFF;
 }
 
 /* Responsive Design */

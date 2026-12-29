@@ -1,12 +1,4 @@
+/* Reserves room at the top so page content doesn't sit under the fixed breadcrumb nav */
 .header {
-  padding-top: 35px
-}
-
-.header nav {
-  padding-top: 10px;
-  padding-bottom: 20px;
-}
-
-.header nav a {
-  padding-right: 3px;
+  padding-top: 70px;
 }
