@@ -22,6 +22,64 @@ html, body {
   justify-content: center;
   text-align: center;
   padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Starry background (created by assets/js/stars.js, which sets the opacity variables) */
+#stars-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--stars-opacity, 0.5);
+  transition: opacity 1s ease;
+}
+
+/* Stargaze button (desktop only: hidden unless the device has a mouse/trackpad) */
+.stargaze-btn {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  font-family: "Courier", monospace;
+  font-size: 14px;
+  color: #FFFFFF;
+  background-color: #000000;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 1s ease;
+}
+
+.stargaze-btn:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stargaze-btn {
+    display: block;
+  }
+}
+
+.home-container {
+  transition: opacity 1s ease;
+}
+
+/* Stargaze mode: everything but the sky fades out, the sky goes to full brightness */
+body.stargazing .home-container,
+body.stargazing .stargaze-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.stargazing #stars-canvas {
+  opacity: var(--stargaze-opacity, 1);
 }
 
 // logo
