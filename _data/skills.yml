@@ -1,0 +1,30 @@
+# Skills grid on the about page (about/index.md), shown 3 per row in this order.
+#   title:       card heading (rendered in uppercase)
+#   icon:        any Bootstrap Icons name, without the "bi-" prefix.
+#                Browse names at https://icons.getbootstrap.com
+#   description: about 150 characters (four lines) fills a typical laptop screen so the whole page fits on one screen.
+# Descriptions below are placeholders.
+
+- title: Fullstack Development
+  icon: code-slash
+  description: Placeholder. End-to-end web apps in Java, Python, and JavaScript, from database schema and API design through to a polished, accessible interface.
+
+- title: System Design
+  icon: diagram-3
+  description: Placeholder. Wireframes and architecture diagrams that map every moving part, data flow, and failure mode before the first line of code gets written.
+
+- title: Technical Writing
+  icon: pencil-square
+  description: Placeholder. Docs, specs, and write-ups that make complex systems legible to the engineers, stakeholders, and users who depend on them every day.
+
+- title: Project Management
+  icon: calendar-check
+  description: Placeholder. Scoping, planning, and shipping on schedule, with clear milestones and honest status updates that keep everyone pointed the same way.
+
+- title: Problem Solving
+  icon: puzzle
+  description: Placeholder. Breaking messy, ambiguous problems into pieces small enough to reason about, test, and fix, then putting them back together cleanly.
+
+- title: Team Collaboration
+  icon: people
+  description: Placeholder. Clear communication, thoughtful code review, and a willingness to pair up, so the whole team ships better work than any one of us could.
