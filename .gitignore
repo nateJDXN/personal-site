@@ -6,3 +6,6 @@ _site/
 vendor/
 Gemfile.lock
 .claude
+
+# macOS Finder metadata
+.DS_Store
