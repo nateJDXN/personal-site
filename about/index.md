@@ -23,10 +23,11 @@ title: about
       </div>
       <aside class="about-profile">
         <figure class="about-frame">
-          <picture>
-            <source srcset="{{ 'assets/images/headshot.webp' | relative_url }}" type="image/webp">
-            <img src="{{ 'assets/images/headshot.jpg' | relative_url }}" alt="Portrait of Nathan Dixon" class="about-photo" width="540" height="405" fetchpriority="high" decoding="async">
-          </picture>
+          <img
+            src="{{ 'assets/images/headshot-1080.webp' | relative_url }}"
+            srcset="{{ 'assets/images/headshot-540.webp' | relative_url }} 540w, {{ 'assets/images/headshot-1080.webp' | relative_url }} 1080w"
+            sizes="(max-width: 640px) min(420px, 100vw), (max-width: 968px) 300px, 540px"
+            alt="Portrait of Nathan Dixon" class="about-photo" width="540" height="405" fetchpriority="high">
         </figure>
       </aside>
     </div>
