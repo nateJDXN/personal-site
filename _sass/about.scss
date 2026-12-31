@@ -184,7 +184,8 @@ div.main-content h2.about-skill-title {
   }
 }
 
-@media (max-width: 768px) {
+/* Mobile view: narrow screens, and any window taller than it is wide */
+@media (max-width: 768px), (orientation: portrait) {
   /* Matches breadcrumb at this size: nav left (15px) + container padding (10px) */
   .about-container {
     padding: 20px 25px 24px;
@@ -222,17 +223,36 @@ div.main-content h2.about-skill-title {
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile view, one column: headline, then photo, then the rest of the
+   description. display: contents lifts the paragraphs out of
+   .about-description so they can be ordered around the photo. */
+@media (max-width: 640px), (orientation: portrait) {
   .about-hero {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 0;
+  }
+
+  .about-description {
+    display: contents;
+  }
+
+  .about-description p {
+    order: 2;
+  }
+
+  .about-description p.about-lead {
+    order: 0;
   }
 
   .about-profile {
-    justify-self: start;
+    order: 1;
+    justify-self: center;
     width: min(420px, 100%);
+    margin-bottom: 32px;
   }
+}
 
+@media (max-width: 640px) {
   .about-skills {
     grid-template-columns: 1fr;
     gap: 32px;

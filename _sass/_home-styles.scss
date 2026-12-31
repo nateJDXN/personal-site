@@ -145,18 +145,22 @@ body.stargazing #stars-canvas {
   opacity: 1;
 }
 
-/* Social Links */
+/* Social Links: pinned to the bottom middle of the screen, matching
+   .about-social in about.scss so the icons sit in the same spot on both pages */
 .home-social {
-  // border: 1px solid #FFFFFF;
-  // border-radius: 6px;
-  padding: 12px 20px;
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
   display: flex;
+  justify-content: center;
+  gap: 20px;
+  line-height: 1;
 }
 
 .home-social-link {
   color: #FFFFFF;
   text-decoration: none;
-  margin: 0 15px;
   font-size: 0.9rem;
   transition: color 0.2s ease;
 }
