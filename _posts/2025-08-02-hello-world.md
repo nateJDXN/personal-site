@@ -1,6 +1,6 @@
 ---
 layout: post
-author: nateJDXN
+author: nathan dixon
 title: Hello World!
 category: updates
 ---
