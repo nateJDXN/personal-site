@@ -1,0 +1,53 @@
+{% comment %} Shared page body for posts and projects (_layouts/post.html,
+     _layouts/project.html). Styles are in _sass/article.scss.
+     Params: back_url, back_label {% endcomment %}
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+<article class="article">
+  <!-- A div, not <header>: page.scss gives every <header> 100px of top padding -->
+  <div class="article-header">
+    <h1 class="article-title">{{ page.title }}</h1>
+    {% if page.subtitle %}
+    <p class="article-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+
+    <p class="article-meta">
+      {% if page.collection == "posts" %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% else %}
+      <span>{{ page.year }}{% if page.category %} &middot; {{ page.category }}{% endif %}</span>
+      {% endif %}
+      <span class="article-meta-sep">/</span>
+      <span>{{ minutes }} min read</span>
+      {% if page.repo %}
+      <!-- Filled in by assets/js/last-updated.js from the repo's latest
+           commit; stays hidden if GitHub can't be reached -->
+      <span class="article-updated" data-repo="{{ page.repo }}" hidden>
+        Last Updated: <time></time>
+      </span>
+      {% endif %}
+    </p>
+  </div>
+
+  {% if page.image %}
+  <!-- width/height plus the CSS aspect-ratio reserve the space before the
+       image loads, so nothing below it jumps -->
+  <figure class="article-figure">
+    <img class="article-image"
+         src="{{ page.image | relative_url }}"
+         alt="{{ page.image_alt | default: '' }}"
+         width="1200" height="900"
+         decoding="async" fetchpriority="high">
+  </figure>
+  {% endif %}
+
+  <div class="article-content">
+    {{ content }}
+  </div>
+
+  <a class="article-back" href="{{ include.back_url | relative_url }}">&larr; {{ include.back_label }}</a>
+</article>
+
+{% if page.repo %}
+<script defer src="{{ '/assets/js/last-updated.js' | relative_url }}"></script>
+{% endif %}

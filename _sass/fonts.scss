@@ -1,0 +1,19 @@
+/* Inter, self-hosted (assets/fonts/inter, SIL OFL 1.1). Variable fonts, so
+   one file per style covers every weight. Paths are relative to
+   assets/css/styles.css. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable-Italic.woff2") format("woff2");
+}

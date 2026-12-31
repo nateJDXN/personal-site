@@ -186,6 +186,14 @@
 
 .project-item {
   border-bottom: 1px solid var(--rule);
+  /* Links to a row (#project-…) and keyboard focus stop below the stuck column
+     labels (label row = line + padding + 1px rule) instead of underneath them */
+  scroll-margin-top: calc(var(--sticky-top) + var(--cell-line) + 2 * var(--cell-pad) + 1px + 8px);
+}
+
+.project-item a,
+.project-toggle {
+  scroll-margin-top: calc(var(--sticky-top) + var(--cell-line) + 2 * var(--cell-pad) + 1px + 8px);
 }
 
 .project-header {
@@ -222,10 +230,12 @@
   outline: none;
 }
 
-/* Keyboard focus on the row: underline the name, the same cue as hover.
-   An outline box around a 36px row reads as clutter. */
-.project-header:has(.project-toggle:focus-visible) .project-title-link {
-  text-decoration: underline;
+/* Keyboard focus on the row's open/close button outlines the row; focus on the
+   name link underlines the name (below). Different marks, so it's clear whether
+   Enter will open the row or follow the link. */
+.project-header:has(.project-toggle:focus-visible) {
+  outline: 1px solid #FFFFFF;
+  outline-offset: -1px;
 }
 
 /* Beats `div.main-content h2` padding from page.scss */
@@ -454,5 +464,23 @@ div.main-content h2.project-title {
 
   .project-sort {
     transition: none;
+  }
+}
+
+/* Very short windows (phones held sideways): a stuck label row plus the band would
+   cover a third of the screen or more, so let the labels scroll away normally */
+@media (max-height: 420px) {
+  .project-columns {
+    position: static;
+  }
+
+  .projects-container::before {
+    display: none;
+  }
+
+  .project-item,
+  .project-item a,
+  .project-toggle {
+    scroll-margin-top: 0;
   }
 }

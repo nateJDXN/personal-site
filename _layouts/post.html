@@ -1,11 +1,5 @@
 ---
 layout: default
 ---
-<div class="post-info">
-    <h2>{{ page.title }}</h2>
-    <p>{{ page.date | date_to_string }} - {{ page.author }}</p>
-</div>
-
-<div class="post-content">
-{{ content }}
-</div>
+{% comment %} One blog post. Same page format as projects (_includes/article.html). {% endcomment %}
+{% include article.html back_url="/posts/" back_label="all posts" %}

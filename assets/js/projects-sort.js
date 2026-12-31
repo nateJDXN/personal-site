@@ -156,6 +156,30 @@
       var newDir = newKey === key ? opposite(dir) : FIRST_DIR[newKey];
       apply(newKey, newDir);
       if (status) status.textContent = 'Sorted by ' + key + ', ' + WORDS[key][dir];
+      backToTop();
+    }
+
+    // If the labels are stuck (page scrolled past the top of the table), the rows that
+    // were under them are now different rows, possibly the open one with its name hidden.
+    // Scroll back to where the table starts so the new order reads from its first row.
+    function backToTop() {
+      var labels = table.querySelector('[data-project-columns]');
+      if (!labels) return;
+      var stickyTop = parseFloat(getComputedStyle(labels).top) || 0;
+      var tableTop = table.getBoundingClientRect().top;
+      if (tableTop < stickyTop) window.scrollBy(0, tableTop - stickyTop);
+    }
+
+    // Phones hide the category label (see _sass/projects.scss), so a category sort
+    // would have no visible arrow there: fall back to the default sort, silently.
+    if (window.matchMedia) {
+      var phone = window.matchMedia('(max-width: 640px)');
+      var onPhone = function () {
+        if (phone.matches && key === 'category') apply('year', FIRST_DIR.year);
+      };
+      if (phone.addEventListener) phone.addEventListener('change', onPhone);
+      else if (phone.addListener) phone.addListener(onPhone);
+      onPhone();
     }
 
     // Native <button>s, so Enter and Space already arrive here as clicks.

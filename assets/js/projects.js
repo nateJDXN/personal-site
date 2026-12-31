@@ -73,6 +73,15 @@
     var startTop = anchor.getBoundingClientRect().top;
     var opening = !item.classList.contains('is-open');
 
+    // A row partly tucked under the sticky column labels would open with its name
+    // still covered; pin it just below the labels instead, so it slides into view.
+    var table = list.closest('[data-project-table]');
+    var labels = table && table.querySelector('[data-project-columns]');
+    if (opening && labels) {
+      var floor = labels.getBoundingClientRect().bottom;
+      if (startTop < floor) startTop = floor;
+    }
+
     // At most one open row: close whichever other row is open in this list.
     if (opening) {
       var others = list.querySelectorAll('[data-project-item].is-open');

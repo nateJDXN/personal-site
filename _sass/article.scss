@@ -1,0 +1,260 @@
+/* Post and project pages (_includes/article.html). One centered, left-aligned
+   text column; the title keeps the site's Courier, everything else is Inter. */
+
+$article-width: 680px;
+$article-text: #A3A3A3;     // normal text
+$article-strong: #FFFFFF;   // bold text, headings
+$article-muted: #8C8C8C;    // meta line
+$article-link: #8AADF4;
+$article-link-hover: #B4C9F8;
+$article-surface: #111111;  // code blocks, image placeholders
+$article-border: #262626;
+$article-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$article-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+/* page.scss gives every <header> 100px of top padding; drop it here so the
+   title's top padding below is the only spacing to tune */
+.wrapper:has(.article) .wrapper-header {
+  padding-top: 0;
+}
+
+.article {
+  max-width: $article-width;
+  margin: 0 auto;
+  font-family: $article-sans;
+  font-size: 12pt;
+  line-height: 1.75;
+  color: $article-text;
+}
+
+/* Clear room between the fixed breadcrumb and the title */
+.article-header {
+  padding-top: clamp(64px, 14vh, 140px);
+  margin-bottom: 40px;
+}
+
+/* Beats page.scss's `div.main-content h1/h2` spacing */
+div.main-content h1.article-title {
+  font-family: "Courier", monospace;
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: lowercase;
+  color: $article-strong;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.article-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: $article-text;
+  margin-bottom: 16px;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $article-muted;
+}
+
+.article-updated {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: $article-link;
+  background-color: rgba($article-link, 0.12);
+}
+
+.article-updated[hidden] {
+  display: none;
+}
+
+/* Hero image: fixed 4:3 box at the column width, cropped to fill, and sized
+   before the file loads */
+.article-figure {
+  aspect-ratio: 4 / 3;
+  margin: 0 0 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: $article-surface;
+}
+
+.article-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Body content (rendered markdown) ---- */
+
+.article-content p {
+  margin: 0 0 1.5em;
+}
+
+.article-content strong,
+.article-content b {
+  color: $article-strong;
+  font-weight: 600;
+}
+
+.article-content em {
+  font-style: italic;
+}
+
+/* page.scss sets `a:not(.name)` to white; two classes win over that */
+.article .article-content a,
+.article .article-back {
+  color: $article-link;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article .article-content a:hover,
+.article .article-content a:focus-visible,
+.article .article-back:hover,
+.article .article-back:focus-visible {
+  color: $article-link-hover;
+}
+
+.article .article-content h1,
+.article .article-content h2,
+.article .article-content h3,
+.article .article-content h4 {
+  font-family: $article-sans;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $article-strong;
+  padding: 0;
+  margin: 2em 0 0.75em;
+}
+
+.article .article-content h1 { font-size: 1.75rem; }
+.article .article-content h2 { font-size: 1.5rem; }
+.article .article-content h3 { font-size: 1.25rem; }
+.article .article-content h4 { font-size: 1.0625rem; }
+
+.article .article-content > :first-child {
+  margin-top: 0;
+}
+
+.article-content ul,
+.article-content ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.5em;
+}
+
+.article-content ul { list-style: disc; }
+.article-content ol { list-style: decimal; }
+
+.article-content li {
+  margin-bottom: 0.5em;
+}
+
+.article-content li > p {
+  margin-bottom: 0.5em;
+}
+
+.article-content li::marker {
+  color: $article-muted;
+}
+
+/* Images never run past the text column */
+.article-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em auto;
+  border-radius: 12px;
+}
+
+.article-content blockquote {
+  margin: 0 0 1.5em;
+  padding-left: 1em;
+  border-left: 2px solid $article-border;
+  font-style: italic;
+}
+
+.article-content hr {
+  border: 0;
+  border-top: 1px solid $article-border;
+  margin: 2.5em 0;
+}
+
+/* Inline code (page.scss adds padding and text-bottom alignment to all code) */
+.article-content code {
+  font-family: $article-mono;
+  font-size: 0.875em;
+  vertical-align: baseline;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: #E5E5E5;
+  background-color: #1A1A1A;
+}
+
+/* Fenced code blocks (kramdown/rouge: div.highlighter-rouge > div.highlight > pre) */
+.article-content pre {
+  font-family: $article-mono;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0 0 1.5em;
+  padding: 16px 20px;
+  overflow-x: auto;
+  border: 1px solid $article-border;
+  border-radius: 8px;
+  color: #E5E5E5;
+  background-color: $article-surface;
+}
+
+.article-content pre code {
+  font-size: inherit;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.article-content .highlighter-rouge {
+  margin-bottom: 1.5em;
+}
+
+.article-content .highlighter-rouge pre {
+  margin-bottom: 0;
+}
+
+.article .article-back {
+  display: inline-block;
+  margin: 24px 0 40px;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.article .article-back:hover,
+.article .article-back:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .article {
+    padding: 0 20px;
+  }
+
+  .article-header {
+    padding-top: 56px;
+  }
+
+  .article-figure {
+    margin-bottom: 32px;
+  }
+}
+
+/* mobile.scss already adds a 1em margin to <html> at this size */
+@media (max-width: 479px) {
+  .article {
+    padding: 0;
+  }
+}
