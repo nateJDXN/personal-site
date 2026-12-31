@@ -9,8 +9,6 @@ year: 2025
 repo: nateJDXN/monkeytype-stats
 ---
 
-# MonkeyType Stats
-
 Welcome to the MonkeyType Stats project! This tool fetches and displays your typing statistics from the MonkeyType API on your GitHub README.
 
 ## Project Overview
