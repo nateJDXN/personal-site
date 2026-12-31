@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% comment %}
+  One category's posts, at /posts/<category>/. Each category needs its own page,
+  posts/<category>/index.html, since GitHub Pages can't generate them:
+    ---
+    layout: post_category
+    title: <category>
+    category: <category>
+    ---
+{% endcomment %}
+{% include posts-table.html category=page.category %}

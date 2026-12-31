@@ -52,6 +52,15 @@ defaults:
       type: projects
     values:
       layout: project
+  # Posts live at /posts/<category>/<slug>/, where <slug> is the file name minus the
+  # date (name files after the post's title). Each category also needs a page at
+  # posts/<category>/index.html; see README.md.
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /posts/:categories/:title/
 
 # Exclusions
 exclude: [ 'README.md' ]

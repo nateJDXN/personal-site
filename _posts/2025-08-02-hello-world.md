@@ -2,7 +2,7 @@
 layout: post
 author: nateJDXN
 title: Hello World!
-categories: updates
+category: updates
 ---
 
 ## Hello and welcome to my first blog post!

@@ -1,8 +1,9 @@
 /*
- * Column sorting for the projects table (projects/index.html).
+ * Column sorting for the projects and posts tables (projects/index.html, posts/index.html).
  *
- * The page ships already sorted by year, newest first, with that state written into the
- * markup, so on load this file only wires up the buttons. It reorders rows on load only if
+ * Each page ships already sorted by its default column (year on projects, date on posts),
+ * newest first, with that state written into the markup (data-sort-key / data-sort-dir on
+ * the list), so on load this file only wires up the buttons. It reorders rows on load only if
  * the server order ever disagrees with the declared sort; in the normal case the list is
  * not touched at all, so there is nothing to shift.
  *
@@ -18,14 +19,18 @@
 
   var ARROWS = { asc: '\u2191', desc: '\u2193' }; // ↑ ↓
 
-  // Year reads best newest-first; text columns read best A to Z.
-  var FIRST_DIR = { name: 'asc', category: 'asc', year: 'desc' };
+  // Year and date read best newest-first; text columns read best A to Z.
+  var FIRST_DIR = { name: 'asc', category: 'asc', year: 'desc', date: 'desc' };
+
+  // Compared as numbers (date is a Unix timestamp); every other key is text.
+  var NUMERIC = { year: true, date: true };
 
   // Spoken wording for each key and direction, used in aria-labels and the live region.
   var WORDS = {
     name: { asc: 'A to Z', desc: 'Z to A' },
     category: { asc: 'A to Z', desc: 'Z to A' },
-    year: { asc: 'oldest first', desc: 'newest first' }
+    year: { asc: 'oldest first', desc: 'newest first' },
+    date: { asc: 'oldest first', desc: 'newest first' }
   };
 
   // One collator for every comparison: case- and accent-insensitive, and "project 2"
@@ -44,35 +49,43 @@
     return dir === 'asc' ? 'desc' : 'asc';
   }
 
-  // Snapshot the sortable values once; the rows themselves never change.
+  // Snapshot the sortable values once; the rows themselves never change. A key the
+  // rows don't carry (data-year on posts, say) just reads as 0 or '' everywhere.
   function readRows(list) {
     var items = list.querySelectorAll('[data-project-item]');
     var rows = [];
     for (var i = 0; i < items.length; i++) {
       var el = items[i];
-      var year = parseInt(el.getAttribute('data-year'), 10);
-      rows.push({
-        el: el,
-        index: i, // original position, the last resort so ties are deterministic
-        name: el.getAttribute('data-name') || '',
-        category: el.getAttribute('data-category') || '',
-        year: isNaN(year) ? 0 : year
-      });
+      // original position, the last resort so ties are deterministic
+      var row = { el: el, index: i };
+      for (var key in FIRST_DIR) {
+        if (!isKey(key)) continue;
+        var raw = el.getAttribute('data-' + key);
+        if (NUMERIC[key]) {
+          var n = parseInt(raw, 10);
+          row[key] = isNaN(n) ? 0 : n;
+        } else {
+          row[key] = raw || '';
+        }
+      }
+      rows.push(row);
     }
     return rows;
   }
 
   function compareBy(key, a, b) {
-    return key === 'year' ? a.year - b.year : compareText(a[key], b[key]);
+    return NUMERIC[key] ? a[key] - b[key] : compareText(a[key], b[key]);
   }
 
-  // Primary key in the chosen direction; ties fall back to year newest first, then name
-  // A to Z, whatever the primary direction is, so equal rows never appear to shuffle.
-  function comparator(key, dir) {
+  // Primary key in the chosen direction; ties fall back to the table's default column in
+  // its own first direction (newest first), then name A to Z, whatever the primary
+  // direction is, so equal rows never appear to shuffle.
+  function comparator(key, dir, defaultKey) {
     var sign = dir === 'asc' ? 1 : -1;
+    var defaultSign = FIRST_DIR[defaultKey] === 'asc' ? 1 : -1;
     return function (a, b) {
       return sign * compareBy(key, a, b) ||
-        b.year - a.year ||
+        defaultSign * compareBy(defaultKey, a, b) ||
         compareText(a.name, b.name) ||
         a.index - b.index;
     };
@@ -95,9 +108,15 @@
     list.appendChild(frag);
   }
 
-  function labelFor(key, dir, active) {
-    if (!active) return 'Sort by ' + key + ', ' + WORDS[key][FIRST_DIR[key]];
-    return 'Sorted by ' + key + ', ' + WORDS[key][dir] +
+  // The word a button is spoken as. Usually its key, but a column can show a different
+  // word (posts show "title" for the name key) and must be read out the same way.
+  function wordFor(btn) {
+    return btn.getAttribute('data-sort-label') || btn.getAttribute('data-sort-key');
+  }
+
+  function labelFor(word, key, dir, active) {
+    if (!active) return 'Sort by ' + word + ', ' + WORDS[key][FIRST_DIR[key]];
+    return 'Sorted by ' + word + ', ' + WORDS[key][dir] +
       '. Activate to sort ' + WORDS[key][opposite(dir)];
   }
 
@@ -113,7 +132,7 @@
       if (active) btn.setAttribute('data-sort-active', '');
       else btn.removeAttribute('data-sort-active');
 
-      var label = labelFor(btnKey, dir, active);
+      var label = labelFor(wordFor(btn), btnKey, dir, active);
       if (btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label);
 
       var arrow = btn.querySelector('.project-sort-dir');
@@ -130,13 +149,15 @@
     var status = table.querySelector('[data-sort-status]');
     var rows = readRows(list);
 
+    // Whatever the markup ships sorted by is this table's default column.
     var key = list.getAttribute('data-sort-key');
     var dir = list.getAttribute('data-sort-dir');
     if (!isKey(key)) key = 'year';
     if (dir !== 'asc' && dir !== 'desc') dir = FIRST_DIR[key];
+    var defaultKey = key;
 
     function apply(newKey, newDir) {
-      var sorted = rows.slice().sort(comparator(newKey, newDir));
+      var sorted = rows.slice().sort(comparator(newKey, newDir, defaultKey));
       if (!sameOrder(rows, sorted)) reorder(list, sorted);
       rows = sorted;
       key = newKey;
@@ -151,11 +172,12 @@
     apply(key, dir);
 
     function onClick(event) {
-      var newKey = event.currentTarget.getAttribute('data-sort-key');
+      var btn = event.currentTarget;
+      var newKey = btn.getAttribute('data-sort-key');
       if (!isKey(newKey)) return;
       var newDir = newKey === key ? opposite(dir) : FIRST_DIR[newKey];
       apply(newKey, newDir);
-      if (status) status.textContent = 'Sorted by ' + key + ', ' + WORDS[key][dir];
+      if (status) status.textContent = 'Sorted by ' + wordFor(btn) + ', ' + WORDS[key][dir];
       backToTop();
     }
 
@@ -175,7 +197,7 @@
     if (window.matchMedia) {
       var phone = window.matchMedia('(max-width: 640px)');
       var onPhone = function () {
-        if (phone.matches && key === 'category') apply('year', FIRST_DIR.year);
+        if (phone.matches && key === 'category') apply(defaultKey, FIRST_DIR[defaultKey]);
       };
       if (phone.addEventListener) phone.addEventListener('change', onPhone);
       else if (phone.addListener) phone.addListener(onPhone);

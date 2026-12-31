@@ -15,7 +15,7 @@
       {% if page.collection == "posts" %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {% else %}
-      <span>{{ page.year }}{% if page.category %} &middot; {{ page.category }}{% endif %}</span>
+      <span>{{ page.year }}</span>
       {% endif %}
       <span class="article-meta-sep">/</span>
       <span>{{ minutes }} min read</span>

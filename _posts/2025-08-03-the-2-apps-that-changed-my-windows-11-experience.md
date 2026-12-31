@@ -2,6 +2,7 @@
 layout: post
 author: nateJDXN
 title: The 2 Apps That Changed My Windows 11 Experience
+category: opinion
 ---
 
 ### Flow Launcher and Everything

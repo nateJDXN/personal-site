@@ -39,8 +39,8 @@
   color: #FFFFFF;
 }
 
-/* Project pages add a third crumb; a long project name is cut off with an
-   ellipsis rather than running past the edge of a phone screen */
+/* A long project or post name is cut off with an ellipsis rather than running
+   past the edge of a phone screen */
 .breadcrumb-current .breadcrumb-text {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -62,6 +62,62 @@
   font-weight: 300;
 }
 
+/* ---------- "..." menu ----------
+   Long trails fold their middle steps into a "..." (a native <details>). Clicking it
+   drops a list of those steps below it, in the same black box style as the trail. */
+
+.breadcrumb-more {
+  position: relative; /* anchors the menu */
+  flex-shrink: 0;
+}
+
+/* The "..." itself: no disclosure triangle, same look as the other links */
+.breadcrumb-more-toggle {
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumb-more-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.breadcrumb-more-toggle:focus {
+  outline: none;
+}
+
+.breadcrumb-more-toggle:hover,
+.breadcrumb-more-toggle:focus-visible,
+.breadcrumb-more[open] .breadcrumb-more-toggle {
+  text-decoration: underline;
+}
+
+/* Lines its left edge up with the "...", a little below the trail's box */
+.breadcrumb-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -12px;
+  min-width: max-content;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: #000000;
+  border: 1px solid #3A3A3A;
+  border-radius: 6px;
+}
+
+.breadcrumb-menu-link {
+  padding: 6px 12px;
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumb-menu-link:hover,
+.breadcrumb-menu-link:focus-visible {
+  text-decoration: underline;
+  outline: none; /* the underline is the focus mark */
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .breadcrumb-nav {
@@ -76,5 +132,14 @@
   
   .breadcrumb-separator {
     margin: 0 8px;
+  }
+
+  .breadcrumb-menu {
+    top: calc(100% + 13px);
+    left: -10px;
+  }
+
+  .breadcrumb-menu-link {
+    padding: 6px 10px;
   }
 }

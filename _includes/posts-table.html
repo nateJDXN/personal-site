@@ -1,0 +1,65 @@
+{% comment %}
+  Sortable, table-style list of posts, built from the same pieces as projects/index.html:
+  the .project-* classes and data-project-* hooks are shared with _sass/projects.scss and
+  assets/js/projects-sort.js. Unlike projects, rows don't open: the whole row is a link.
+  Used by posts/index.html (every post) and _layouts/post_category.html (one category).
+
+  Params: category (optional) - only list posts in this category.
+
+  Default order is date newest first, which is already the order of site.posts and what
+  the comparator in projects-sort.js gives, so nothing reorders on load.
+{% endcomment %}
+{% if include.category %}
+  {% assign posts = site.posts | where_exp: "post", "post.categories contains include.category" %}
+{% else %}
+  {% assign posts = site.posts %}
+{% endif %}
+<div class="posts-container">
+  <figure class="projects-quote">
+    <blockquote>
+      <p>&ldquo;It's impossible to move, to live, to operate at any level without leaving traces, bits, seemlingly meaningless fragments of personal information.&rdquo;</p>
+    </blockquote>
+    <figcaption>&mdash; William Gibson</figcaption>
+  </figure>
+
+  <div class="project-table" data-project-table>
+    <!-- Column labels. Sticks below the breadcrumb once the page scrolls past it.
+         Each label is a sort button; date (newest first) is the starting sort. -->
+    <div class="project-columns" data-project-columns>
+      <button type="button" class="project-sort" data-sort-key="name" data-sort-label="title"
+              aria-label="Sort by title, A to Z">title<span class="project-sort-dir" aria-hidden="true"></span></button>
+      <button type="button" class="project-sort" data-sort-key="category"
+              aria-label="Sort by category, A to Z">category<span class="project-sort-dir" aria-hidden="true"></span></button>
+      <button type="button" class="project-sort" data-sort-key="date" data-sort-active
+              aria-label="Sorted by date, newest first. Activate to sort oldest first">date<span class="project-sort-dir" aria-hidden="true">&darr;</span></button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-sort-status></p>
+
+    <!-- Each title link is stretched over its whole row (see .post-title-link), so a
+         click anywhere in the row opens the post -->
+    <ol class="project-list" data-project-list data-sort-key="date" data-sort-dir="desc">
+      {% for post in posts %}
+      {% assign category = post.categories | join: ", " %}
+      <li class="project-item" data-project-item
+          data-name="{{ post.title | downcase | escape }}" data-category="{{ category | downcase }}" data-date="{{ post.date | date: '%s' }}">
+        <div class="project-header">
+          <h2 class="project-title">
+            <a class="post-title-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h2>
+          <span class="project-category">{{ category }}</span>
+          <time class="project-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<!-- Without JavaScript nothing can sort, so make the column labels plain text -->
+<noscript>
+  <style>
+    .project-sort { pointer-events: none; cursor: auto; }
+  </style>
+</noscript>
+
+<script defer src="{{ '/assets/js/projects-sort.js' | relative_url }}"></script>
