@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<!-- One project's own page. Front matter comes from _projects/<name>.md;
+     styles are in _sass/project-page.scss. -->
+<article class="project-page">
+  <!-- A div, not <header>: page.scss gives every <header> 100px of top padding -->
+  <div class="project-page-header">
+    <h1 class="project-page-title">{{ page.title }}</h1>
+    {% if page.subtitle %}
+    <p class="project-page-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+  </div>
+
+  {% if page.image %}
+  <!-- width/height plus the CSS aspect-ratio reserve the space before the
+       image loads, so nothing below it jumps -->
+  <figure class="project-page-figure">
+    <img class="project-page-image"
+         src="{{ page.image | relative_url }}"
+         alt="{{ page.image_alt | default: '' }}"
+         width="1200" height="900"
+         decoding="async" fetchpriority="high">
+  </figure>
+  {% endif %}
+
+  <div class="project-page-content">
+    {{ content }}
+  </div>
+
+  <a class="project-page-back" href="{{ '/projects/' | relative_url }}">&larr; all projects</a>
+</article>

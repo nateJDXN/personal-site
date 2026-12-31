@@ -1,0 +1,458 @@
+/* ---------- Projects list (projects/index.html) ----------
+   A sortable table of projects (name | category | year) where each row is also an
+   accordion. CSS owns how rows look open and closed; assets/js/projects.js only
+   toggles .is-open and aria-expanded, and assets/js/projects-sort.js only reorders
+   rows and moves the active-sort mark. Everything here is laid out so that opening
+   a row moves nothing except what sits below it. */
+
+/* Text kept for screen readers but not drawn (the row toggle's label, sort status) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Same top spacing as the about page: header 0 + .header 70 + .main-content 30 + container 20 */
+.wrapper:has(.projects-container) .wrapper-header {
+  padding-top: 0;
+}
+
+.wrapper:has(.projects-container) .main-content {
+  padding-bottom: 0;
+}
+
+/* Full screen width instead of the centered 900px column */
+.wrapper:has(.projects-container) .wrapper-main {
+  max-width: none;
+}
+
+/* Side margins match the about page (5% of the window, never less than the
+   breadcrumb's 32px left edge). Room at the bottom so the last row can open
+   without hitting the edge of the window.
+   --sticky-top is where the column labels stick: the breadcrumb's bottom edge
+   (measured: 20px top + 40px tall = 60px) plus a small gap. */
+.projects-container {
+  --sticky-top: 68px;
+  --rule: #3A3A3A;                            /* thin lines between rows */
+
+  font-family: "Courier", monospace;
+  color: #FFFFFF;
+  padding: 20px max(32px, 5vw) 120px;
+}
+
+/* A black band across the top of the window, as tall as --sticky-top. Rows that
+   scroll up past the stuck column labels slide under it instead of showing
+   around the breadcrumb. Sits below the breadcrumb (z-index 1000) and above the
+   rows; it's black on black, so it can't be seen until something passes under it. */
+.projects-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sticky-top);
+  background-color: #000000;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- Quote (page title) ---------- */
+
+.projects-quote {
+  margin: 0 0 72px;
+}
+
+/* Same size as the about page's opening line (.about-lead) */
+.projects-quote p {
+  font-size: 1.75rem;
+  line-height: 1.35;
+  color: #FFFFFF;
+}
+
+.projects-quote figcaption {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #8C8C8C;
+}
+
+/* ---------- Table: shared column sizes ---------- */
+
+/* The label row and every project row use the same three columns, so the labels
+   sit over their values: name and category ~40% each, year takes the rest and
+   is right-aligned. */
+.project-table {
+  --cols: minmax(0, 40%) minmax(0, 40%) minmax(0, 1fr);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --cell-pad: 7px;                            /* space above and below each row's text */
+  --cell-line: 21px;                          /* 21 + 7 + 7 + 1px rule = 36px rows */
+  --image-w: 208px;                           /* open-row image, 4:3 */
+}
+
+/* ---------- Column labels / sort buttons ---------- */
+
+/* Sticks just below the breadcrumb once the page scrolls far enough. The black
+   fill hides rows passing underneath; z-index keeps it above the row links (1).
+   Nothing above it may set overflow, or sticky stops working. */
+.project-columns {
+  position: sticky;
+  top: var(--sticky-top);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--col-gap);
+  background-color: #000000;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Look like plain gray labels: no button chrome. The padding makes the whole
+   label row clickable, not just the letters. */
+.project-sort {
+  position: relative; /* anchors the arrow */
+  justify-self: start;
+  margin: 0;
+  padding: var(--cell-pad) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.0625rem; /* 17px */
+  line-height: var(--cell-line);
+  text-transform: lowercase;
+  color: #8C8C8C;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+
+.project-sort[data-sort-key="year"] {
+  justify-self: end;
+}
+
+.project-sort:hover,
+.project-sort:focus-visible,
+.project-sort[data-sort-active] {
+  color: #FFFFFF;
+}
+
+.project-sort:focus {
+  outline: none;
+}
+
+/* Keyboard focus: underline, the same mark the title links use */
+.project-sort:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The ↑ / ↓ hangs outside the label so the label itself never moves when it
+   appears: to the right for name and category, to the left for the
+   right-aligned year. Empty (and so invisible) on inactive columns. */
+.project-sort-dir {
+  position: absolute;
+  top: var(--cell-pad);
+  left: 100%;
+  margin-left: 0.5ch;
+  line-height: var(--cell-line);
+}
+
+.project-sort[data-sort-key="year"] .project-sort-dir {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: 0.5ch;
+}
+
+/* ---------- Rows ---------- */
+
+.project-list {
+  --project-dur: 300ms;                       /* projects.js reads this to time its scroll fix */
+  --project-ease: cubic-bezier(.2, .7, .2, 1);
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* The browser's own scroll anchoring fights the JS one while a row
+     animates (and only some browsers have it), so turn it off here */
+  overflow-anchor: none;
+}
+
+.project-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-header {
+  position: relative; /* anchors the stretched toggle */
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--col-gap);
+  align-items: baseline;
+  padding: var(--cell-pad) 0;
+  font-size: 1.0625rem; /* 17px */
+  line-height: var(--cell-line);
+  cursor: pointer;
+}
+
+/* An invisible button over the whole row: clicking empty space in the row
+   toggles it, while the name link (stacked above) still goes to the page.
+   Keeps a real button for keyboards without nesting one link inside another. */
+.project-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-toggle:focus {
+  outline: none;
+}
+
+/* Keyboard focus on the row: underline the name, the same cue as hover.
+   An outline box around a 36px row reads as clutter. */
+.project-header:has(.project-toggle:focus-visible) .project-title-link {
+  text-decoration: underline;
+}
+
+/* Beats `div.main-content h2` padding from page.scss */
+div.main-content h2.project-title {
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  text-transform: lowercase;
+  color: #FFFFFF;
+  pointer-events: none; /* empty space beside the name belongs to the toggle */
+}
+
+/* Category and year let clicks through to the toggle underneath */
+.project-category,
+.project-year {
+  pointer-events: none;
+  color: #FFFFFF;
+  text-transform: lowercase;
+}
+
+.project-year {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-title-link {
+  position: relative;
+  z-index: 1; /* above the toggle, so the name itself is a link */
+  pointer-events: auto;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.project-title-link:hover,
+.project-title-link:focus-visible {
+  text-decoration: underline;
+  outline: none; /* the underline is the focus mark */
+}
+
+/* ---------- Panel: subtitle, description, link, image ---------- */
+
+/* Grid row animates from 0fr (closed) to 1fr (open), the height of whatever is
+   inside. Closed rows are hidden as well, which keeps their links out of the
+   tab order; visibility flips only after the closing animation ends. */
+.project-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--project-dur) var(--project-ease),
+    visibility 0s var(--project-dur);
+}
+
+.project-item.is-open .project-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* No padding, border or min-height here: any of them would stop the 0fr row
+   from closing all the way. Spacing lives on the body and image instead.
+   Text starts at the name column's left edge; the image sits at the right edge,
+   under the year. */
+.project-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--image-w);
+  column-gap: var(--col-gap);
+}
+
+.project-panel-body {
+  padding: 6px 0 24px;
+}
+
+.project-subtitle {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.project-description {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #8C8C8C;
+  margin-bottom: 14px;
+}
+
+/* Always underlined, unlike the name */
+.project-page-link {
+  display: inline-block;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: opacity 0.2s ease;
+}
+
+.project-page-link:hover {
+  opacity: 0.6;
+}
+
+/* White ring instead of the browser's default blue */
+.project-page-link:focus-visible {
+  outline: 1px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+/* Right of the text, top-aligned with the subtitle. The 4:3 box and the dark fill
+   hold its space until the file arrives, so nothing moves when it does. */
+.project-panel-image {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 10px 0 24px; /* 10px lines its top up with the subtitle's letters */
+  aspect-ratio: 4 / 3;
+  background-color: #111111;
+}
+
+.project-panel-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 968px) {
+  .project-table {
+    --image-w: 176px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Matches breadcrumb at this size: nav left (15px) + container padding (10px).
+     Breadcrumb here is 15px top + 33px tall = 48px; labels stick just under it. */
+  .projects-container {
+    --sticky-top: 56px;
+    padding: 20px 25px 64px;
+  }
+
+  /* Matches .about-lead's phone size */
+  .projects-quote {
+    margin-bottom: 56px;
+  }
+
+  .projects-quote p {
+    font-size: 1.4rem;
+  }
+}
+
+/* mobile.scss adds a 1em margin to <html> at this size; cancel it so the list
+   still lines up with the breadcrumb */
+@media (max-width: 479px) {
+  .projects-container {
+    margin: 0 -1em;
+  }
+}
+
+/* Phones: two columns. Category moves under the name in small gray text, its
+   label is dropped (so no sorting by category here), and the image goes full
+   width under the link. */
+@media (max-width: 640px) {
+  .project-table {
+    --cols: minmax(0, 1fr) auto;
+    --col-gap: 16px;
+    --cell-pad: 8px;
+  }
+
+  .project-sort[data-sort-key="category"] {
+    display: none;
+  }
+
+  .project-header {
+    grid-template-areas:
+      "name year"
+      "cat  .";
+  }
+
+  .project-title {
+    grid-area: name;
+  }
+
+  .project-year {
+    grid-area: year;
+  }
+
+  .project-category {
+    grid-area: cat;
+    font-size: 0.875rem; /* 14px */
+    line-height: 19px;
+    color: #8C8C8C;
+  }
+
+  .project-panel-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-panel-body {
+    padding-bottom: 20px;
+  }
+
+  .project-panel-image {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 0ms also tells projects.js there is no animation to follow */
+  .project-list {
+    --project-dur: 0ms;
+  }
+
+  .project-panel {
+    transition: none;
+  }
+
+  .project-sort {
+    transition: none;
+  }
+}

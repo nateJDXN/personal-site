@@ -40,6 +40,19 @@ paginate_path: "/posts/page:num"
 #     permalink: '/category/:general'
 #     silent: false
 
+# Projects: one file per project in _projects/, each gets its own page
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
 # Exclusions
 exclude: [ 'README.md' ]
 

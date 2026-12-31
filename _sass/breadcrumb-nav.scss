@@ -15,11 +15,14 @@
   padding: 8px 12px;
   border-radius: 6px;
   backdrop-filter: blur(10px);
+  max-width: calc(100vw - 40px); /* nav sits 20px in from each side */
 }
 
 .breadcrumb-link {
   display: flex;
   align-items: center;
+  flex-shrink: 0;      /* only the current page's name gets cut short, never these */
+  white-space: nowrap;
   text-decoration: none;
   color: #FFFFFF;
   transition: color 0.2s ease;
@@ -32,7 +35,16 @@
 .breadcrumb-current {
   display: flex;
   align-items: center;
+  min-width: 0; /* lets the text below shrink inside the flex row */
   color: #FFFFFF;
+}
+
+/* Project pages add a third crumb; a long project name is cut off with an
+   ellipsis rather than running past the edge of a phone screen */
+.breadcrumb-current .breadcrumb-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .breadcrumb-icon {

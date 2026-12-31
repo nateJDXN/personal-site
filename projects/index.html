@@ -1,0 +1,94 @@
+---
+layout: default
+title: projects
+---
+{% comment %}
+  Sortable, table-style accordion list of projects. Content comes from _projects/*.md.
+  This is an .html page (not .md) so kramdown leaves the markup alone.
+  Class names, ids and data attributes are shared with assets/js/projects.js,
+  assets/js/projects-sort.js and _sass/projects.scss: change them in all of them or not at all.
+
+  Default order is year newest first, then name A to Z. It must match the comparator in
+  projects-sort.js so nothing reorders on load. Liquid's sort isn't stable, so instead of
+  sorting twice: sort by title once, then walk the years from newest to oldest and print
+  each year's projects in that title order.
+{% endcomment %}
+{% assign by_title = site.projects | sort: "title" %}
+{% assign years = site.projects | map: "year" | uniq | sort | reverse %}
+<div class="projects-container">
+  <figure class="projects-quote">
+    <blockquote>
+      <p>&ldquo;What I cannot create, I do not understand.&rdquo;</p>
+    </blockquote>
+    <figcaption>&mdash; Richard Feynman</figcaption>
+  </figure>
+
+  <div class="project-table" data-project-table>
+    <!-- Column labels. Sticks below the breadcrumb once the page scrolls past it.
+         Each label is a sort button; year (newest first) is the starting sort. -->
+    <div class="project-columns" data-project-columns>
+      <button type="button" class="project-sort" data-sort-key="name"
+              aria-label="Sort by name, A to Z">name<span class="project-sort-dir" aria-hidden="true"></span></button>
+      <button type="button" class="project-sort" data-sort-key="category"
+              aria-label="Sort by category, A to Z">category<span class="project-sort-dir" aria-hidden="true"></span></button>
+      <button type="button" class="project-sort" data-sort-key="year" data-sort-active
+              aria-label="Sorted by year, newest first. Activate to sort oldest first">year<span class="project-sort-dir" aria-hidden="true">&darr;</span></button>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-sort-status></p>
+
+    <ol class="project-list" data-project-list data-sort-key="year" data-sort-dir="desc">
+      {% for year in years %}
+      {% for project in by_title %}
+      {% if project.year == year %}
+      {% assign slug = project.slug %}
+      {% assign url = project.url | relative_url %}
+      {% assign image = project.image | relative_url %}
+      <li class="project-item" data-project-item id="project-{{ slug }}"
+          data-name="{{ project.title | downcase }}" data-category="{{ project.category | downcase }}" data-year="{{ project.year }}">
+        <div class="project-header">
+          <!-- Covers the whole row, so a click anywhere but the name opens or closes it -->
+          <button type="button" class="project-toggle" data-project-toggle
+                  aria-expanded="false" aria-controls="project-panel-{{ slug }}">
+            <span class="visually-hidden">{{ project.title }} details</span>
+          </button>
+          <h2 class="project-title" id="project-title-{{ slug }}">
+            <a class="project-title-link" href="{{ url }}">{{ project.title }}</a>
+          </h2>
+          <span class="project-category">{{ project.category }}</span>
+          <span class="project-year">{{ project.year }}</span>
+        </div>
+        <div class="project-panel" id="project-panel-{{ slug }}" data-project-panel
+             role="region" aria-labelledby="project-title-{{ slug }}">
+          <div class="project-panel-inner">
+            <div class="project-panel-body">
+              <p class="project-subtitle">{{ project.subtitle }}</p>
+              <p class="project-description">{{ project.description }}</p>
+              <a class="project-page-link" href="{{ url }}">Go to Project Page</a>
+            </div>
+            <!-- Only seen when the row is open: right of the text on wide screens, below it on phones -->
+            <figure class="project-panel-image">
+              <img src="{{ image }}" alt="{{ project.image_alt }}" width="400" height="300" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+      </li>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<!-- Without JavaScript nothing can toggle or sort, so show every row open, drop the
+     click target and make the column labels plain text -->
+<noscript>
+  <style>
+    .project-panel { grid-template-rows: 1fr; visibility: visible; }
+    .project-toggle { display: none; }
+    .project-header { cursor: auto; }
+    .project-sort { pointer-events: none; cursor: auto; }
+  </style>
+</noscript>
+
+<script defer src="{{ '/assets/js/projects.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/projects-sort.js' | relative_url }}"></script>
